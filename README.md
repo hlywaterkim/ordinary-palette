@@ -4,7 +4,7 @@
 
 **어디서든 쓸 수 있는 가장 평범하고 완벽한 팔레트**
 
-컬러별, 스텝별로 일정한 명도를 지원해서 UI 제작에 쓰기 좋아요
+Ordinary Palette는 UI용 컬러 팔레트입니다. 13개 컬러 × 10스텝(50–900)을 라이트·다크 스케일로 제공하고, 유채색은 같은 스텝이면 같은 밝기입니다(yellow 제외). CSS 변수, JavaScript, JSON으로 씁니다.
 
 [![npm](https://img.shields.io/npm/v/ordinary-palette?style=flat-square&color=2b84ff&label=npm)](https://www.npmjs.com/package/ordinary-palette)
 [![downloads](https://img.shields.io/npm/dm/ordinary-palette?style=flat-square&color=2b84ff&label=downloads)](https://www.npmjs.com/package/ordinary-palette)
@@ -314,6 +314,28 @@ yellow는 밝아야 노랗게 보이는 컬러라서 일부러 공유 곡선보�
 - 카드 테두리(1.1–1.2:1)는 장식용 구분선입니다. 카드 배경과 페이지 배경의 차이가 작으므로, 카드 구분이 꼭 필요하면 테두리를 300으로 올리거나 그림자를 함께 씁니다.
 
 위의 표와 수치는 모두 `scripts/usage-table.ts`가, README의 색 이미지와 명도 곡선 차트는 `scripts/write-swatches.ts`가 팔레트에서 만들고, `assets` 브랜치에 올려 README에서 불러옵니다. 색이 바뀌어 표나 이미지가 어긋나면 `npm test`가 실패하고, 이미지는 `scripts/update-assets.sh`로 다시 올립니다. 표를 다시 만들 때는 `node --experimental-strip-types scripts/usage-table.ts`를 실행합니다.
+
+## 자주 묻는 질문
+
+### Tailwind CSS 컬러 대신 쓸 수 있나요?
+
+네. 스텝 이름이 Tailwind와 같은 50–900이라 바꿔 끼우기 쉽습니다(950은 없습니다). 차이는 명도 곡선입니다. Tailwind는 컬러마다 곡선이 달라 같은 스텝도 밝기가 다르고, Ordinary Palette는 유채색이 곡선 하나를 공유합니다. 수치는 [Tailwind CSS와 비교](#tailwind-css와-비교)에 있습니다.
+
+### WCAG 대비 기준을 지키나요?
+
+yellow를 뺀 유채색은 600이 흰 배경 위 글자이자 흰 글자 버튼의 배경색으로 4.5:1 이상입니다. 700 위 흰 글자와 100 위 800 글자도 4.5:1 이상이고, yellow 글자는 900이 같은 기준을 넘습니다. `npm test`가 이 대비를 매번 검사합니다. 스텝별 측정값은 [스텝 사용 가이드](#스텝-사용-가이드)에 있습니다.
+
+### 다크 모드는 어떻게 쓰나요?
+
+다크 스케일 `--color-dark-<컬러>-<스텝>`을 씁니다. 다크 50은 어두운 배경, 다크 900은 밝은 글자색이라 한 스텝이 라이트와 다크에서 같은 용도입니다. `colors.css`는 모든 변수를 `:root`에 넣기만 하므로, 모드 전환은 `prefers-color-scheme`나 클래스로 직접 연결합니다.
+
+### primary, surface 같은 시맨틱 토큰이 있나요?
+
+없고, 앞으로도 만들지 않습니다. 이 패키지는 기본 팔레트만 제공합니다. 각자의 디자인 시스템에서 `--color-blue-600` 같은 변수를 시맨틱 토큰에 연결해 씁니다.
+
+### Figma에서도 쓸 수 있나요?
+
+네. [Figma Community 파일](https://www.figma.com/community/file/1687689861175606930)을 복제하면 팔레트가 Variables로 들어 있고, 이름은 CSS 변수와 같은 구조입니다.
 
 ## 개발
 

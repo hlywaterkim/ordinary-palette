@@ -1,7 +1,7 @@
 {
   "name": "ordinary-palette",
   "version": "0.3.0",
-  "description": "The most ordinary, perfect color palette you can use anywhere — consistent lightness across every color and step.",
+  "description": "UI color palette whose colored scales share one lightness curve, so the same step looks equally bright across colors. 13 colors × 10 steps (50–900), light and dark, contrast-tested. CSS variables, JavaScript, JSON.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -36,11 +36,29 @@
   },
   "keywords": [
     "color",
+    "colors",
     "palette",
-    "css"
+    "color-palette",
+    "color-scale",
+    "css",
+    "css-variables",
+    "design-tokens",
+    "design-system",
+    "oklch",
+    "dark-mode",
+    "accessibility",
+    "wcag",
+    "contrast",
+    "tailwind",
+    "figma",
+    "ui"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hlywaterkim/ordinary-palette.git"
+  },
+  "homepage": "https://github.com/hlywaterkim/ordinary-palette#readme",
+  "bugs": {
+    "url": "https://github.com/hlywaterkim/ordinary-palette/issues"
   }
 }

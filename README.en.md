@@ -4,7 +4,7 @@
 
 **The most ordinary, perfect palette you can use anywhere**
 
-Every color keeps the same lightness at each step, so it's easy to build UI with
+Ordinary Palette is a color palette for UI: 13 colors × 10 steps (50–900) in light and dark scales. The colored scales share one lightness curve, so the same step looks equally bright across colors (yellow excepted). Use it as CSS variables, JavaScript, or JSON.
 
 [![npm](https://img.shields.io/npm/v/ordinary-palette?style=flat-square&color=2b84ff&label=npm)](https://www.npmjs.com/package/ordinary-palette)
 [![downloads](https://img.shields.io/npm/dm/ordinary-palette?style=flat-square&color=2b84ff&label=downloads)](https://www.npmjs.com/package/ordinary-palette)
@@ -186,6 +186,28 @@ Hover and pressed go one step darker in light (600 → 700) and one step lighter
 ![Hover and pressed states in light and dark](https://raw.githubusercontent.com/hlywaterkim/ordinary-palette/assets/docs/guide-6.webp)
 
 The tables behind these images are in the [Korean README](README.md#쓸-때-알아둘-점).
+
+## FAQ
+
+### Can I use it instead of Tailwind CSS colors?
+
+Yes. The steps use the same 50–900 names as Tailwind, so swapping is straightforward (there is no 950). The difference is the lightness curve: in Tailwind each color has its own curve, so the same step is not equally bright, while Ordinary Palette's colored scales share one. See [Compared with Tailwind CSS](#compared-with-tailwind-css) for the numbers.
+
+### Does it meet WCAG contrast?
+
+For every colored scale except yellow, 600 works as text on white and as the background for white text at 4.5:1 or more. White text on 700 and 800 text on 100 also reach 4.5:1, and for yellow, 900 is the text step that passes. `npm test` checks these contrasts on every run. Measured values per step are in the [step guide](#step-guide).
+
+### How do I use dark mode?
+
+Use the dark scale, `--color-dark-<color>-<step>`. Dark 50 is a dark background and dark 900 is a light text color, so a step does the same job in light and dark. `colors.css` only defines every variable on `:root`, so you wire up the mode switch yourself, with `prefers-color-scheme` or a class.
+
+### Are there semantic tokens such as primary or surface?
+
+No, and there will not be. The package is a base palette only. Map variables such as `--color-blue-600` to semantic tokens in your own design system.
+
+### Can I use it in Figma?
+
+Yes. Duplicate the [Figma Community file](https://www.figma.com/community/file/1687689861175606930) to get the palette as Variables, named the same way as the CSS variables.
 
 ## Development
 
