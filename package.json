@@ -1,6 +1,6 @@
 {
   "name": "ordinary-palette",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "UI color palette whose colored scales share one lightness curve, so the same step looks equally bright across colors. 13 colors × 10 steps (50–900), light and dark, contrast-tested. CSS variables, JavaScript, JSON.",
   "license": "MIT",
   "type": "module",
